@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurelia Cove ? Digital Concierge</title>
+  <meta name="description" content="Premium Resort Digital Concierge ? Luxury Single-File Prototype" />
+
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              400: '#f6c453',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            charcoal: {
+              800: '#1f2937',
+              900: '#0f172a'
+            }
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            glow: '0 0 0 1px rgba(245, 158, 11, 0.2), 0 8px 30px rgba(0,0,0,0.12)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Luxury focus ring */
+    .focus-luxe:focus { outline: none; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.5); }
+    .thin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(30,41,59,0.35); border-radius: 9999px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .gold-gradient { background: linear-gradient(135deg, #f5d889 0%, #f6c453 35%, #f59e0b 65%, #d97706 100%); }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 antialiased">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 bg-gray-50/80 glass border-b border-gray-200/70">
+    <div class="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-8 w-8 rounded-full gold-gradient shadow-glow"></div>
+        <div>
+          <div class="text-xs uppercase tracking-widest text-gray-500">Digital Concierge</div>
+          <div class="font-display text-xl leading-5 text-charcoal-900">Aurelia Cove</div>
+        </div>
+      </div>
+      <div class="hidden sm:flex items-center gap-6 text-sm">
+        <div id="now" class="tabular-nums text-gray-600"></div>
+        <button id="openChat" class="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white/80 px-4 py-2 text-gray-800 hover:shadow-glow transition focus-luxe">
+          <span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
+          Live Concierge
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.035] pointer-events-none"
+         aria-hidden="true">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#g)">
+          <circle cx="10%" cy="20%" r="180"/>
+          <circle cx="80%" cy="-10%" r="220"/>
+          <circle cx="95%" cy="65%" r="140"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="mx-auto max-w-7xl px-6 py-14 sm:py-20">
+      <div class="grid gap-8 lg:grid-cols-[1.3fr_1fr] items-center">
+        <div>
+          <h1 class="font-display text-4xl sm:text-5xl text-charcoal-900 tracking-tight">
+            Welcome to <span class="bg-clip-text text-transparent gold-gradient">Aurelia Cove</span>
+          </h1>
+          <p class="mt-4 text-lg text-gray-600 max-w-2xl">Effortless luxury at your fingertips?reserve, indulge, and explore with our digital concierge crafted for discerning guests.</p>
+
+          <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button data-open="spaModal" class="quick-action">
+              <span class="icon" aria-hidden="true">?????</span>
+              <span>Spa</span>
+            </button>
+            <button data-open="diningModal" class="quick-action">
+              <span class="icon" aria-hidden="true">???</span>
+              <span>Dining</span>
+            </button>
+            <button data-open="roomServiceModal" class="quick-action">
+              <span class="icon" aria-hidden="true">???</span>
+              <span>Room Service</span>
+            </button>
+            <button data-open="activitiesModal" class="quick-action">
+              <span class="icon" aria-hidden="true">???</span>
+              <span>Activities</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-charcoal-900 text-white p-6 sm:p-8 shadow-glow">
+          <div class="flex items-center justify-between">
+            <div class="font-medium text-gray-300">Today at Aurelia</div>
+            <div class="rounded-full bg-white/10 px-3 py-1 text-xs">Exclusive</div>
+          </div>
+          <div class="mt-4 grid grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-white/5 p-4">
+              <div class="text-xs text-gray-400">Weather</div>
+              <div class="mt-1 flex items-baseline gap-2">
+                <div id="wx-temp" class="text-3xl font-semibold">27?</div>
+                <div id="wx-desc" class="text-gray-300">Clear Skies</div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white/5 p-4">
+              <div class="text-xs text-gray-400">Next Reservation</div>
+              <div id="nextResv" class="mt-1 text-lg">No upcoming reservations</div>
+            </div>
+            <div class="rounded-2xl bg-white/5 p-4 col-span-2">
+              <div class="text-xs text-gray-400">Your Suite</div>
+              <div class="mt-1 flex items-center justify-between">
+                <div>
+                  <div class="text-lg font-medium">Ocean Suite 1207</div>
+                  <div class="text-gray-400 text-sm">Turn-down: 8:00 PM</div>
+                </div>
+                <button data-open="roomServiceModal" class="rounded-full bg-gold-500/90 hover:bg-gold-600 text-charcoal-900 font-semibold px-5 py-2 transition">Order</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="mx-auto max-w-7xl px-6 pb-24">
+    <div class="grid gap-8 lg:grid-cols-3">
+      <!-- Concierge Cards -->
+      <section class="lg:col-span-2 space-y-8">
+        <article class="card">
+          <header class="card-h">
+            <h2 class="card-t">Reservations & Experiences</h2>
+          </header>
+          <div class="space-y-4">
+            <div id="reservationsList" class="space-y-3"></div>
+            <div class="text-sm text-gray-500">Create reservations via quick actions above. Your itinerary persists on this device.</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card-h">
+            <h2 class="card-t">In-Suite Dining</h2>
+          </header>
+          <div class="space-y-4">
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="menu-item">
+                <div class="menu-title">Lobster Thermidor</div>
+                <div class="menu-sub">Buttered asparagus, tarragon b?arnaise</div>
+                <div class="menu-cta">
+                  <div class="menu-price">$62</div>
+                  <button data-order='{"item":"Lobster Thermidor","price":62}' class="btn-secondary">Add</button>
+                </div>
+              </div>
+              <div class="menu-item">
+                <div class="menu-title">Wagyu Tenderloin</div>
+                <div class="menu-sub">Truffle demi-glace, pomme pur?e</div>
+                <div class="menu-cta">
+                  <div class="menu-price">$85</div>
+                  <button data-order='{"item":"Wagyu Tenderloin","price":85}' class="btn-secondary">Add</button>
+                </div>
+              </div>
+              <div class="menu-item">
+                <div class="menu-title">Miso Glazed Sea Bass</div>
+                <div class="menu-sub">Yuzu butter, baby bok choy</div>
+                <div class="menu-cta">
+                  <div class="menu-price">$48</div>
+                  <button data-order='{"item":"Miso Glazed Sea Bass","price":48}' class="btn-secondary">Add</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="text-sm text-gray-600">Your Order</div>
+              <button id="placeRoomService" class="btn-primary">Place Order</button>
+            </div>
+            <div id="orderList" class="space-y-2"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Sidebar -->
+      <aside class="space-y-8">
+        <article class="card">
+          <header class="card-h">
+            <h2 class="card-t">Concierge Notes</h2>
+          </header>
+          <div class="space-y-3">
+            <label class="text-sm text-gray-600">Preferences</label>
+            <textarea id="prefs" class="input multiline" rows="5" placeholder="Allergies, pillow preference, spa pressure, favorite wine..."></textarea>
+            <div class="flex items-center justify-between">
+              <div class="text-xs text-gray-500">Autosaves for your stay</div>
+              <button id="clearPrefs" class="text-xs text-gray-500 hover:text-gray-700 underline">Clear</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card-h">
+            <h2 class="card-t">Island Highlights</h2>
+          </header>
+          <ul class="space-y-3 text-sm text-gray-700">
+            <li class="flex items-start gap-3"><span>??</span><div><div class="font-medium">Sunset Pier</div><div class="text-gray-500">Golden hour cocktails on the west pier.</div></div></li>
+            <li class="flex items-start gap-3"><span>??</span><div><div class="font-medium">Coral Gardens</div><div class="text-gray-500">Snorkel with reef guides at 10 AM daily.</div></div></li>
+            <li class="flex items-start gap-3"><span>??</span><div><div class="font-medium">Beach Bonfire</div><div class="text-gray-500">Live cello and stargazing, Thursdays 8 PM.</div></div></li>
+          </ul>
+        </article>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200/80 py-8 text-center text-sm text-gray-500">
+    ? <span id="year"></span> Aurelia Cove. All rights reserved.
+  </footer>
+
+  <!-- Modals -->
+  <div id="spaModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="spaTitle" hidden>
+    <div class="modal-card">
+      <header class="modal-h">
+        <h3 id="spaTitle" class="modal-t">Book Spa Treatment</h3>
+        <button class="modal-x" data-close>?</button>
+      </header>
+      <form id="spaForm" class="space-y-4">
+        <div>
+          <label class="label">Treatment</label>
+          <select class="input" name="treatment" required>
+            <option>Signature Aurelia Massage (90m)</option>
+            <option>Deep Tissue & Hot Stone (60m)</option>
+            <option>Gold Leaf Facial (75m)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="label">Date</label>
+            <input class="input" type="date" name="date" required>
+          </div>
+          <div>
+            <label class="label">Time</label>
+            <input class="input" type="time" name="time" required>
+          </div>
+        </div>
+        <div>
+          <label class="label">Therapist Preference</label>
+          <input class="input" type="text" name="note" placeholder="e.g., firm pressure">
+        </div>
+        <div class="modal-actions">
+          <button type="button" data-close class="btn-tertiary">Cancel</button>
+          <button class="btn-primary" type="submit">Reserve</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="diningModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="diningTitle" hidden>
+    <div class="modal-card">
+      <header class="modal-h">
+        <h3 id="diningTitle" class="modal-t">Dining Reservation</h3>
+        <button class="modal-x" data-close>?</button>
+      </header>
+      <form id="diningForm" class="space-y-4">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="label">Restaurant</label>
+            <select class="input" name="restaurant" required>
+              <option>Solstice (Fine Dining)</option>
+              <option>Azure (Seafood Terrace)</option>
+              <option>Hearth (Woodfire)</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">Guests</label>
+            <input class="input" type="number" min="1" max="12" name="guests" value="2" required>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="label">Date</label>
+            <input class="input" type="date" name="date" required>
+          </div>
+          <div>
+            <label class="label">Time</label>
+            <input class="input" type="time" name="time" required>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" data-close class="btn-tertiary">Cancel</button>
+          <button class="btn-primary" type="submit">Reserve</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="roomServiceModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="roomTitle" hidden>
+    <div class="modal-card">
+      <header class="modal-h">
+        <h3 id="roomTitle" class="modal-t">Room Service</h3>
+        <button class="modal-x" data-close>?</button>
+      </header>
+      <form id="roomForm" class="space-y-4">
+        <div>
+          <label class="label">Delivery Time</label>
+          <input class="input" type="time" name="time" required>
+        </div>
+        <div>
+          <label class="label">Notes</label>
+          <input class="input" type="text" name="note" placeholder="e.g., no onions, extra ice">
+        </div>
+        <div class="modal-actions">
+          <button type="button" data-close class="btn-tertiary">Cancel</button>
+          <button class="btn-primary" type="submit">Schedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="activitiesModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="actTitle" hidden>
+    <div class="modal-card">
+      <header class="modal-h">
+        <h3 id="actTitle" class="modal-t">Island Activities</h3>
+        <button class="modal-x" data-close>?</button>
+      </header>
+      <form id="activitiesForm" class="space-y-4">
+        <div>
+          <label class="label">Experience</label>
+          <select class="input" name="experience" required>
+            <option>Private Sandbank Picnic</option>
+            <option>Sunset Dolphin Cruise</option>
+            <option>Reef Snorkel with Marine Biologist</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="label">Date</label>
+            <input class="input" type="date" name="date" required>
+          </div>
+          <div>
+            <label class="label">Time</label>
+            <input class="input" type="time" name="time" required>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" data-close class="btn-tertiary">Cancel</button>
+          <button class="btn-primary" type="submit">Reserve</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Concierge Chat (Prototype) -->
+  <div id="chatModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="chatTitle" hidden>
+    <div class="modal-card max-w-2xl">
+      <header class="modal-h">
+        <h3 id="chatTitle" class="modal-t">Live Concierge</h3>
+        <button class="modal-x" data-close>?</button>
+      </header>
+      <div class="h-80 overflow-y-auto thin-scroll space-y-3 p-1" id="chatLog" aria-live="polite">
+        <div class="chat concierge">Good evening and welcome to Aurelia Cove. How may I assist?</div>
+      </div>
+      <form id="chatForm" class="mt-4 flex items-center gap-2">
+        <input id="chatInput" class="input flex-1" placeholder="Ask anything? e.g., late checkout" required />
+        <button class="btn-primary" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toasts" class="fixed inset-x-0 bottom-4 z-[60] flex flex-col items-center gap-2 px-4"></div>
+
+  <!-- Template Styles as Tailwind component classes -->
+  <script>
+    // Utility: register semantic class shortcuts via CSS classes
+  </script>
+  <style>
+    .card { @apply rounded-3xl bg-white shadow-glow border border-gray-200/80 p-6; }
+    .card-h { @apply flex items-center justify-between pb-4 border-b border-gray-100; }
+    .card-t { @apply font-display text-2xl text-charcoal-900; }
+
+    .label { @apply block text-sm text-gray-600 mb-1; }
+    .input { @apply w-full rounded-xl border border-gray-300 bg-white/80 px-3 py-2 text-gray-900 placeholder-gray-400 focus-luxe; }
+    .input.multiline { @apply resize-none; }
+
+    .btn-primary { @apply rounded-full bg-gold-500 text-charcoal-900 font-semibold px-5 py-2 hover:bg-gold-600 transition focus-luxe; }
+    .btn-secondary { @apply rounded-full border border-gray-300 bg-white px-4 py-1.5 text-sm hover:shadow-glow transition focus-luxe; }
+    .btn-tertiary { @apply rounded-full border border-transparent px-4 py-2 text-gray-600 hover:bg-gray-100 transition focus-luxe; }
+
+    .quick-action { @apply flex items-center justify-center gap-2 rounded-2xl border border-gray-200 bg-white px-4 py-4 text-gray-800 hover:shadow-glow transition focus-luxe; }
+
+    .menu-item { @apply rounded-2xl border border-gray-200 bg-white/80 p-4; }
+    .menu-title { @apply font-medium text-gray-900; }
+    .menu-sub { @apply text-sm text-gray-500; }
+    .menu-cta { @apply mt-3 flex items-center justify-between; }
+    .menu-price { @apply font-semibold text-gray-800; }
+
+    .modal { @apply fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-6; }
+    .modal-card { @apply w-full sm:w-auto sm:min-w-[520px] rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl border border-gray-200; }
+    .modal-h { @apply flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-100; }
+    .modal-t { @apply font-display text-xl text-charcoal-900; }
+    .modal-x { @apply text-gray-400 hover:text-gray-600 focus-luxe; }
+    .modal-actions { @apply mt-2 flex items-center justify-end gap-3; }
+
+    .chat { @apply max-w-[80%] rounded-2xl px-4 py-2 text-sm; }
+    .chat.concierge { @apply bg-charcoal-900 text-white; }
+    .chat.guest { @apply bg-gray-100 text-gray-800 self-end ml-auto; }
+  </style>
+
+  <!-- App Logic -->
+  <script>
+    const $ = (s, d=document) => d.querySelector(s);
+    const $$ = (s, d=document) => Array.from(d.querySelectorAll(s));
+
+    const storage = {
+      get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
+      set(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+    };
+
+    const state = {
+      itinerary: storage.get('itinerary', []),
+      order: storage.get('order', []),
+      prefs: storage.get('prefs', ''),
+    };
+
+    // Clock
+    function tickNow(){
+      const d = new Date();
+      const fmt = d.toLocaleString(undefined, { weekday:'short', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' });
+      $('#now').textContent = fmt;
+    }
+
+    // Faux weather
+    function updateWeather(){
+      const options = [
+        { t: 27, d: 'Clear Skies' },
+        { t: 28, d: 'Light Breeze' },
+        { t: 26, d: 'Calm Seas' },
+        { t: 29, d: 'Sunny' }
+      ];
+      const x = options[Math.floor(Math.random()*options.length)];
+      $('#wx-temp').textContent = x.t + '?';
+      $('#wx-desc').textContent = x.d;
+    }
+
+    // Toasts
+    function toast(msg, type='success'){
+      const host = $('#toasts');
+      const el = document.createElement('div');
+      el.className = `glass rounded-2xl border px-4 py-2 text-sm shadow-glow ${type==='success' ? 'bg-white/90 border-emerald-300 text-gray-900' : 'bg-white/90 border-red-300 text-gray-900'}`;
+      el.textContent = msg;
+      host.appendChild(el);
+      setTimeout(()=>{
+        el.classList.add('opacity-0','translate-y-1','transition');
+        setTimeout(()=> el.remove(), 300);
+      }, 2200);
+    }
+
+    // Render itinerary
+    function renderItinerary(){
+      const list = $('#reservationsList');
+      list.innerHTML = '';
+      if(state.itinerary.length === 0){
+        list.innerHTML = '<div class="rounded-xl border border-dashed border-gray-300 p-6 text-sm text-gray-500 text-center">No reservations yet. Use quick actions to create one.</div>';
+      } else {
+        state.itinerary
+          .sort((a,b)=> (a.when||'').localeCompare(b.when||''))
+          .forEach((r, i)=>{
+            const row = document.createElement('div');
+            row.className = 'flex items-start gap-4 rounded-2xl border border-gray-200 p-4 bg-white';
+            row.innerHTML = `
+              <div class="text-2xl">${r.icon||'??'}</div>
+              <div class="flex-1">
+                <div class="font-medium text-gray-900">${r.title}</div>
+                <div class="text-sm text-gray-600">${r.subtitle||''}</div>
+                ${r.when ? `<div class="mt-1 text-xs text-gray-500">${r.when}</div>` : ''}
+              </div>
+              <button aria-label="Remove" data-del="${i}" class="text-gray-400 hover:text-gray-600">?</button>
+            `;
+            list.appendChild(row);
+          });
+      }
+      // next
+      const next = state.itinerary.find(Boolean);
+      $('#nextResv').textContent = next ? `${next.title} ? ${next.when||'TBA'}` : 'No upcoming reservations';
+      storage.set('itinerary', state.itinerary);
+    }
+
+    // Dining / Room Service
+    function renderOrder(){
+      const list = $('#orderList');
+      list.innerHTML = '';
+      let total = 0;
+      state.order.forEach((o, i)=>{
+        total += o.price ?? 0;
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between rounded-xl border border-gray-200 bg-white p-3 text-sm';
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span>???</span>
+            <div>
+              <div class="font-medium text-gray-900">${o.item}</div>
+              ${o.note ? `<div class="text-gray-500">${o.note}</div>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="font-semibold text-gray-800">$${(o.price||0).toFixed(0)}</div>
+            <button data-rem="${i}" class="text-gray-400 hover:text-gray-600">?</button>
+          </div>`;
+        list.appendChild(row);
+      });
+      $('#placeRoomService').textContent = state.order.length ? `Place Order ? $${total.toFixed(0)}` : 'Place Order';
+      storage.set('order', state.order);
+    }
+
+    // Modal helpers
+    function openModal(id){
+      const el = document.getElementById(id);
+      el.removeAttribute('hidden');
+      el.classList.add('animate-[fadeIn_0.15s_ease-out]');
+    }
+    function closeModal(el){
+      el.setAttribute('hidden','');
+    }
+
+    // Chat prototype
+    function addChat(role, text){
+      const log = $('#chatLog');
+      const div = document.createElement('div');
+      div.className = `chat ${role}`;
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', ()=>{
+      // Year & clock
+      $('#year').textContent = new Date().getFullYear();
+      tickNow(); setInterval(tickNow, 30_000);
+      updateWeather();
+
+      // Restore prefs
+      const prefs = $('#prefs');
+      prefs.value = state.prefs;
+      prefs.addEventListener('input', ()=>{ state.prefs = prefs.value; storage.set('prefs', state.prefs); });
+      $('#clearPrefs').addEventListener('click', ()=>{ state.prefs=''; prefs.value=''; storage.set('prefs',''); });
+
+      // Quick actions open modals
+      $$('.quick-action').forEach(b=> b.addEventListener('click', ()=> openModal(b.dataset.open)));
+
+      // Close modal buttons / backdrop clicks
+      $$('.modal [data-close]').forEach(b=> b.addEventListener('click', ()=> closeModal(b.closest('.modal'))));
+      $$('.modal').forEach(m=> m.addEventListener('click', (e)=>{ if(e.target === m) closeModal(m); }));
+
+      // SPA form
+      $('#spaForm').addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const when = `${f.get('date')} ${f.get('time')}`;
+        state.itinerary.push({ icon:'?????', title: f.get('treatment'), subtitle: f.get('note')||'Spa Pavilion', when });
+        renderItinerary(); toast('Spa reserved'); closeModal($('#spaModal'));
+        e.target.reset();
+      });
+
+      // Dining
+      $('#diningForm').addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const when = `${f.get('date')} ${f.get('time')}`;
+        const title = `${f.get('restaurant')} ? ${f.get('guests')} guests`;
+        state.itinerary.push({ icon:'???', title, subtitle:'Table by the water', when });
+        renderItinerary(); toast('Dining reserved'); closeModal($('#diningModal'));
+        e.target.reset();
+      });
+
+      // Activities
+      $('#activitiesForm').addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const when = `${f.get('date')} ${f.get('time')}`;
+        state.itinerary.push({ icon:'???', title: f.get('experience'), subtitle:'Hosted by Experiences Team', when });
+        renderItinerary(); toast('Activity reserved'); closeModal($('#activitiesModal'));
+        e.target.reset();
+      });
+
+      // Room service (schedule only; items from menu below)
+      $('#roomForm').addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const when = `${new Date().toLocaleDateString()} ${f.get('time')}`;
+        const note = f.get('note');
+        const items = state.order.length ? state.order.map(i=>i.item).join(', ') : 'Custom Request';
+        state.itinerary.push({ icon:'???', title: `Room Service ? ${items}`, subtitle: note||'Suite 1207', when });
+        renderItinerary(); toast('Room service scheduled'); closeModal($('#roomServiceModal'));
+        e.target.reset();
+      });
+
+      // Menu add/remove
+      $$('.menu-item .btn-secondary').forEach(b=> b.addEventListener('click', ()=>{
+        const data = JSON.parse(b.getAttribute('data-order'));
+        state.order.push(data);
+        renderOrder(); toast(`${data.item} added`);
+      }));
+      $('#orderList').addEventListener('click', (e)=>{
+        const idx = e.target.closest('button')?.dataset.rem;
+        if(idx!=null){ state.order.splice(Number(idx),1); renderOrder(); }
+      });
+
+      // Place order
+      $('#placeRoomService').addEventListener('click', ()=>{
+        if(!state.order.length){ toast('No items in order', 'error'); return; }
+        toast('Order placed. We will confirm shortly.');
+      });
+
+      // Delete itinerary items
+      $('#reservationsList').addEventListener('click', (e)=>{
+        const idx = e.target?.dataset?.del;
+        if(idx!=null){ state.itinerary.splice(Number(idx),1); renderItinerary(); }
+      });
+
+      // Live Concierge Chat
+      $('#openChat').addEventListener('click', ()=> openModal('chatModal'));
+      $('#chatForm').addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const input = $('#chatInput');
+        const q = input.value.trim();
+        if(!q) return;
+        addChat('guest', q);
+        input.value='';
+        setTimeout(()=>{
+          const replies = [
+            'Certainly. I can arrange that for you right away.',
+            'Absolutely. May I suggest 7:30 PM at Solstice?',
+            'I will coordinate with Housekeeping and confirm shortly.',
+            'We have availability at 10 AM for the spa treatment.'
+          ];
+          addChat('concierge', replies[Math.floor(Math.random()*replies.length)]);
+        }, 600);
+      });
+
+      // Hydrate UI
+      renderItinerary();
+      renderOrder();
+    });
+  </script>
+</body>
+</html>
